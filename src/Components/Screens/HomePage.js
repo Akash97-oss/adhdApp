@@ -1,6 +1,6 @@
 import React from "react";
 import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
-import { useTasks } from "../TaskContext";
+import { useTasks } from "../API/TaskContext";
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { useNavigation } from "@react-navigation/native";
 
@@ -10,10 +10,14 @@ const HomePage = () => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.text}></Text>
+      {tasks.map((task, index) => (
+        <View key={index} style={styles.taskContainer}>
+          <Text style={styles.taskTitle}>{task.title}</Text>
+          <Text>{task.info}</Text>
+        </View>
+      ))}
 
       <View style={styles.container}>
-        <Text style={styles.text}></Text>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => navigation.navigate("Tasks")}
@@ -21,13 +25,6 @@ const HomePage = () => {
           <Ionicons name="add" size={24} color="white" />
         </TouchableOpacity>
       </View>
-
-      {tasks.map((task, index) => (
-        <View key={index} style={styles.taskContainer}>
-          <Text style={styles.taskTitle}>{task.title}</Text>
-          <Text>{task.info}</Text>
-        </View>
-      ))}
     </View>
   );
 };
@@ -43,6 +40,12 @@ const styles = StyleSheet.create({
     fontSize: 24,
     fontWeight: "bold",
   },
+  tasksList: {
+    width: "100%",
+  },
+  taskItem: {
+    // Styles for each task item
+  },
   taskContainer: {
     margin: 10,
     padding: 10,
@@ -54,13 +57,13 @@ const styles = StyleSheet.create({
   },
   addButton: {
     position: "absolute",
-    right: 30,
-    bottom: 30,
+    right: -180,
+    bottom: 20,
     backgroundColor: "#007bff",
     borderRadius: 50,
     padding: 15,
+    zIndex: 10,
   },
-  // ... rest of your styles
 });
 
 export default HomePage;

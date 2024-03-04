@@ -7,7 +7,7 @@ import MediclePage from "./src/Components/Screens/MediclePage";
 import TaskEntrys from "./src/Components/Screens/TaskEntrys";
 
 import Ionicons from "react-native-vector-icons/Ionicons";
-import { TaskProvider } from "./src/Components/TaskContext";
+import { TaskProvider } from "./src/Components/API/TaskContext";
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createStackNavigator();

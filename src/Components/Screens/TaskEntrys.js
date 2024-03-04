@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { View, TextInput, Button, StyleSheet } from "react-native";
-import { useTasks } from "../TaskContext";
+import { useTasks } from "../API/TaskContext";
 
 const TaskEntry = () => {
   const [taskTitle, setTaskTitle] = useState("");
