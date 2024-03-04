@@ -1,12 +1,15 @@
 import React, { useState } from "react";
 import { View, TextInput, Button, StyleSheet } from "react-native";
+import { useTasks } from "../TaskContext";
 
-const TaskEntry = ({ onAddTask }) => {
+const TaskEntry = () => {
   const [taskTitle, setTaskTitle] = useState("");
   const [taskInfo, setTaskInfo] = useState("");
 
+  const { addTask } = useTasks();
+
   const handleSave = () => {
-    onAddTask({ title: taskTitle, info: taskInfo });
+    addTask({ title: taskTitle, info: taskInfo });
     setTaskTitle("");
     setTaskInfo("");
   };
