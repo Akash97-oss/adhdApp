@@ -6,14 +6,27 @@ import { useNavigation } from "@react-navigation/native";
 
 const HomePage = () => {
   const navigation = useNavigation();
-  const { tasks } = useTasks();
+  const { tasks, deleteTask } = useTasks();
+
+  React.useLayoutEffect(() => {
+    navigation.setOptions({
+      headerLeft: () => (
+        <TouchableOpacity onPress={() => navigation.toggleDrawer()}>
+          <Ionicons name="menu" size={24} color="black" />
+        </TouchableOpacity>
+      ),
+    });
+  }, [navigation]);
 
   return (
     <View style={styles.container}>
-      {tasks.map((task, index) => (
-        <View key={index} style={styles.taskContainer}>
+      {tasks.map((task) => (
+        <View key={task.id} style={styles.taskContainer}>
           <Text style={styles.taskTitle}>{task.title}</Text>
           <Text>{task.info}</Text>
+          <TouchableOpacity onPress={() => deleteTask(task.id)}>
+            <Ionicons name="checkmark" size={24} color="red" />
+          </TouchableOpacity>
         </View>
       ))}
 
@@ -46,12 +59,6 @@ const styles = StyleSheet.create({
   taskItem: {
     // Styles for each task item
   },
-  taskContainer: {
-    margin: 10,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: "#ccc",
-  },
   taskTitle: {
     fontWeight: "bold",
   },
@@ -63,6 +70,16 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     padding: 15,
     zIndex: 10,
+  },
+  taskContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    margin: 10,
+    padding: 10,
+    borderWidth: 1,
+    borderColor: "#3498db",
+    backgroundColor: "#3498db",
   },
 });
 

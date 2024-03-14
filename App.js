@@ -5,12 +5,17 @@ import { createStackNavigator } from "@react-navigation/stack";
 import HomePage from "./src/Components/Screens/HomePage";
 import MediclePage from "./src/Components/Screens/MediclePage";
 import TaskEntrys from "./src/Components/Screens/TaskEntrys";
+import Timer from "./src/Components/Screens/Timer";
+import AchievmentsScreen from "./src/Components/Screens/AchievementsScreen";
+import { createDrawerNavigator } from "@react-navigation/drawer";
+import { LoginScreen } from "./src/Components/LogIn";
 
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { TaskProvider } from "./src/Components/API/TaskContext";
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createStackNavigator();
+const Drawer = createDrawerNavigator();
 
 function HomeStackScreen() {
   return (
@@ -18,7 +23,7 @@ function HomeStackScreen() {
       <HomeStack.Screen
         name="HomePage"
         component={HomePage}
-        options={{ headerShown: false }}
+        options={{ headerShown: true, headerTitle: "Home" }}
       />
       <HomeStack.Screen
         name="Tasks"
@@ -33,27 +38,75 @@ export default function App() {
   return (
     <TaskProvider>
       <NavigationContainer>
-        <Tab.Navigator>
-          <Tab.Screen
-            name="Home"
-            component={HomeStackScreen}
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <Ionicons name="home-outline" color={color} size={size} />
-              ),
-            }}
-          />
-          <Tab.Screen
-            name="Medical Page"
-            component={MediclePage}
-            options={{
-              tabBarIcon: ({ color, size }) => (
-                <Ionicons name="medkit-outline" color={color} size={size} />
-              ),
-            }}
-          />
-        </Tab.Navigator>
+        <MyDrawer />
       </NavigationContainer>
     </TaskProvider>
+  );
+}
+
+function MyDrawer() {
+  return (
+    <Drawer.Navigator
+      screenOptions={{
+        headerShown: false,
+      }}
+    >
+      <Drawer.Screen name="Tabs" component={MyTabs} />
+
+      <Drawer.Screen
+        name="HomeTabs"
+        component={MyTabs}
+        options={{ drawerLabel: "Home" }}
+      />
+      <Drawer.Screen
+        name="Login"
+        component={LoginScreen}
+        options={{ drawerLabel: "Login" }}
+      />
+    </Drawer.Navigator>
+  );
+}
+
+function MyTabs() {
+  return (
+    <Tab.Navigator>
+      <Tab.Screen
+        name="Home"
+        component={HomeStackScreen}
+        options={{
+          headerShown: false,
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="home-outline" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Medical Page"
+        component={MediclePage}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="medkit-outline" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Timer"
+        component={Timer}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="timer-outline" color={color} size={size} />
+          ),
+        }}
+      />
+      <Tab.Screen
+        name="Achievments"
+        component={AchievmentsScreen}
+        options={{
+          tabBarIcon: ({ color, size }) => (
+            <Ionicons name="" color={color} size={size} />
+          ),
+        }}
+      />
+    </Tab.Navigator>
   );
 }
