@@ -6,6 +6,8 @@ export const useTasks = () => useContext(TaskContext);
 
 export const TaskProvider = ({ children }) => {
   const [tasks, setTasks] = useState([]);
+  const [points, setPoints] = useState(0);
+  const [hasAchievement, setHasAchievement] = useState(false);
 
   const addTask = (task) => {
     const newTask = {
@@ -21,8 +23,33 @@ export const TaskProvider = ({ children }) => {
     );
   };
 
+  const completeTask = (taskId) => {
+    deleteTask(taskId);
+
+    const newPoints = points + 1;
+    console.log(
+      `Completing task. Previous points: ${points}, New points: ${newPoints}`
+    );
+
+    setPoints(newPoints);
+
+    if (newPoints >= 100 && !hasAchievement) {
+      console.log("Achievement unlocked!");
+      setHasAchievement(true);
+    }
+  };
+
   return (
-    <TaskContext.Provider value={{ tasks, addTask, deleteTask }}>
+    <TaskContext.Provider
+      value={{
+        tasks,
+        addTask,
+        deleteTask,
+        completeTask,
+        points,
+        hasAchievement,
+      }}
+    >
       {children}
     </TaskContext.Provider>
   );

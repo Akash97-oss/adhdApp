@@ -12,7 +12,7 @@ const HomePage = () => {
     navigation.setOptions({
       headerLeft: () => (
         <TouchableOpacity onPress={() => navigation.toggleDrawer()}>
-          <Ionicons name="menu" size={24} color="black" />
+          <Ionicons name="menu" size={24} color="#3498db" />
         </TouchableOpacity>
       ),
     });
@@ -48,6 +48,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    backgroundColor: "#2ecc71",
   },
   text: {
     fontSize: 24,
@@ -66,7 +67,7 @@ const styles = StyleSheet.create({
     position: "absolute",
     right: -180,
     bottom: 20,
-    backgroundColor: "#007bff",
+    backgroundColor: "#3498db",
     borderRadius: 50,
     padding: 15,
     zIndex: 10,

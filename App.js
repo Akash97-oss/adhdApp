@@ -63,6 +63,7 @@ function MyDrawer() {
         component={LoginScreen}
         options={{ drawerLabel: "Login" }}
       />
+      <Drawer.Screen name="Achievements" component={AchievmentsScreen} />
     </Drawer.Navigator>
   );
 }
@@ -76,7 +77,7 @@ function MyTabs() {
         options={{
           headerShown: false,
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="home-outline" color={color} size={size} />
+            <Ionicons name="home-outline" color={"#3498db"} size={size} />
           ),
         }}
       />
@@ -85,7 +86,7 @@ function MyTabs() {
         component={MediclePage}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="medkit-outline" color={color} size={size} />
+            <Ionicons name="medkit-outline" color={"#3498db"} size={size} />
           ),
         }}
       />
@@ -94,7 +95,7 @@ function MyTabs() {
         component={Timer}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="timer-outline" color={color} size={size} />
+            <Ionicons name="timer-outline" color={"#3498db"} size={size} />
           ),
         }}
       />
@@ -103,7 +104,7 @@ function MyTabs() {
         component={AchievmentsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="" color={color} size={size} />
+            <Ionicons name="" color={"#3498db"} size={size} />
           ),
         }}
       />

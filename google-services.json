@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "154544435878",
+    "project_id": "adhdapp-81087",
+    "storage_bucket": "adhdapp-81087.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:154544435878:android:b29f793438b9de125f3a67",
+        "android_client_info": {
+          "package_name": "com.akash.adhdapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBSlmhlAwUAnbutj5u9zLp2rcdjmvEJKks"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
