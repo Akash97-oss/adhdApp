@@ -6,12 +6,13 @@ import HomePage from "./src/Components/Screens/HomePage";
 import MediclePage from "./src/Components/Screens/MediclePage";
 import TaskEntrys from "./src/Components/Screens/TaskEntrys";
 import Timer from "./src/Components/Screens/Timer";
-import AchievmentsScreen from "./src/Components/Screens/AchievementsScreen";
+import AchievmentsScreen from "./src/Components/Screens/AchievementsScreens/AchievementsScreen";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { LoginScreen } from "./src/Components/LogIn";
 
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { TaskProvider } from "./src/Components/API/TaskContext";
+import AppointmentScreen from "./src/Components/Screens/AppointmentScreen";
 
 const Tab = createBottomTabNavigator();
 const HomeStack = createStackNavigator();
@@ -28,6 +29,11 @@ function HomeStackScreen() {
       <HomeStack.Screen
         name="Tasks"
         component={TaskEntrys}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen
+        name="Appoinmnets"
+        component={AppointmentScreen}
         options={{ headerShown: false }}
       />
     </HomeStack.Navigator>
@@ -70,7 +76,15 @@ function MyDrawer() {
 
 function MyTabs() {
   return (
-    <Tab.Navigator>
+    <Tab.Navigator
+      screenOptions={{
+        tabBarActiveTintColor: "#3498db", // Color of the tab when active
+        tabBarInactiveTintColor: "gray", // Color of the tab when inactive
+        tabBarStyle: {
+          backgroundColor: "#FFFFFF", // Background color of the tab bar
+        },
+      }}
+    >
       <Tab.Screen
         name="Home"
         component={HomeStackScreen}
@@ -104,7 +118,7 @@ function MyTabs() {
         component={AchievmentsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
-            <Ionicons name="" color={"#3498db"} size={size} />
+            <Ionicons name="trophy-outline" color={"#3498db"} size={size} />
           ),
         }}
       />

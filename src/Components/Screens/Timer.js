@@ -1,20 +1,22 @@
-// Timer.js
 import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet, Button } from "react-native";
 
 const Timer = () => {
-  // Set the initial countdown time (25 minutes in seconds)
   const initialTime = 25 * 60;
   const [seconds, setSeconds] = useState(initialTime);
+  const [isActive, setIsActive] = useState(false);
 
   useEffect(() => {
-    if (seconds > 0) {
-      const timer = setInterval(() => {
-        setSeconds(seconds - 1);
+    let timer = null;
+    if (isActive && seconds > 0) {
+      timer = setInterval(() => {
+        setSeconds((seconds) => seconds - 1);
       }, 1000);
-      return () => clearInterval(timer);
+    } else if (!isActive && seconds !== 0) {
+      clearInterval(timer);
     }
-  }, [seconds]);
+    return () => clearInterval(timer);
+  }, [isActive, seconds]);
 
   const formatTime = () => {
     const getMinutes = Math.floor(seconds / 60);
@@ -22,10 +24,22 @@ const Timer = () => {
     return `${getMinutes}:${getSeconds}`;
   };
 
+  const toggle = () => {
+    setIsActive(!isActive);
+  };
+
+  const reset = () => {
+    setSeconds(initialTime);
+    setIsActive(false);
+  };
+
   return (
     <View style={styles.container}>
       <Text style={styles.timer}>{formatTime()}</Text>
-      {/* You can add start, stop, reset buttons here */}
+      <View style={styles.buttons}>
+        <Button title={isActive ? "Pause" : "Start"} onPress={toggle} />
+        <Button title="Restart" onPress={reset} color="#FF6347" />
+      </View>
     </View>
   );
 };
@@ -35,12 +49,18 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
+    backgroundColor: "#bdc3c7",
   },
   timer: {
     fontSize: 48,
     fontWeight: "bold",
   },
-  // ... any additional styles you want
+  buttons: {
+    flexDirection: "row",
+    marginTop: 20,
+    justifyContent: "space-around",
+    width: "60%",
+  },
 });
 
 export default Timer;

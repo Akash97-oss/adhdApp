@@ -7,7 +7,8 @@ export const useTasks = () => useContext(TaskContext);
 export const TaskProvider = ({ children }) => {
   const [tasks, setTasks] = useState([]);
   const [points, setPoints] = useState(0);
-  const [hasAchievement, setHasAchievement] = useState(false);
+
+  const [achievements, setAchievements] = useState([]);
 
   const addTask = (task) => {
     const newTask = {
@@ -16,26 +17,37 @@ export const TaskProvider = ({ children }) => {
     };
     setTasks((currentTasks) => [...currentTasks, newTask]);
   };
-
+  const updateTask = (taskId, updates) => {
+    setTasks((currentTasks) => {
+      return currentTasks.map((task) => {
+        if (task.id === taskId) {
+          return { ...task, ...updates };
+        }
+        return task;
+      });
+    });
+  };
   const deleteTask = (taskId) => {
     setTasks((currentTasks) =>
       currentTasks.filter((task) => task.id !== taskId)
     );
+    const newPoints = points + 1;
+    setPoints(newPoints);
   };
 
   const completeTask = (taskId) => {
-    deleteTask(taskId);
-
-    const newPoints = points + 1;
-    console.log(
-      `Completing task. Previous points: ${points}, New points: ${newPoints}`
+    setTasks((currentTasks) =>
+      currentTasks.filter((task) => task.id !== taskId)
     );
-
+    const newPoints = points + 1;
     setPoints(newPoints);
 
-    if (newPoints >= 100 && !hasAchievement) {
-      console.log("Achievement unlocked!");
-      setHasAchievement(true);
+    if (
+      newPoints >= totalTasksForAchievement &&
+      !achievements.includes("First Medal")
+    ) {
+      console.log("First achievement unlocked!");
+      setAchievements([...achievements, "First Medal"]);
     }
   };
 
@@ -47,7 +59,7 @@ export const TaskProvider = ({ children }) => {
         deleteTask,
         completeTask,
         points,
-        hasAchievement,
+        achievements,
       }}
     >
       {children}
