@@ -6,7 +6,7 @@ import HomePage from "./src/Components/Screens/HomePage";
 import MediclePage from "./src/Components/Screens/MediclePage";
 import TaskEntrys from "./src/Components/Screens/TaskEntrys";
 import Timer from "./src/Components/Screens/Timer";
-import AchievmentsScreen from "./src/Components/Screens/AchievementsScreens/AchievementsScreen";
+import AchievementsScreen from "./src/Components/Screens/AchievementsScreen";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { LoginScreen } from "./src/Components/LogIn";
 
@@ -69,7 +69,7 @@ function MyDrawer() {
         component={LoginScreen}
         options={{ drawerLabel: "Login" }}
       />
-      <Drawer.Screen name="Achievements" component={AchievmentsScreen} />
+      <Drawer.Screen name="Achievements" component={AchievementsScreen} />
     </Drawer.Navigator>
   );
 }
@@ -114,8 +114,8 @@ function MyTabs() {
         }}
       />
       <Tab.Screen
-        name="Achievments"
-        component={AchievmentsScreen}
+        name="Achievements"
+        component={AchievementsScreen}
         options={{
           tabBarIcon: ({ color, size }) => (
             <Ionicons name="trophy-outline" color={"#3498db"} size={size} />
