@@ -48,6 +48,11 @@ function HomeStackScreen() {
         component={PrescriptionScreen}
         options={{ headerShown: true }}
       />
+      <HomeStack.Screen
+        name="LogIn"
+        component={LoginScreen}
+        options={{ headerShown: true }}
+      />
     </HomeStack.Navigator>
   );
 }
