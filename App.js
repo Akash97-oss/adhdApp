@@ -9,6 +9,8 @@ import Timer from "./src/Components/Screens/Timer";
 import AchievementsScreen from "./src/Components/Screens/AchievementsScreen";
 import { createDrawerNavigator } from "@react-navigation/drawer";
 import { LoginScreen } from "./src/Components/LogIn";
+import DiagnosesScreen from "./src/Components/Screens/DiagnosesScreen";
+import PrescriptionScreen from "./src/Components/Screens/PrescriptionScreen";
 
 import Ionicons from "react-native-vector-icons/Ionicons";
 import { TaskProvider } from "./src/Components/API/TaskContext";
@@ -32,8 +34,18 @@ function HomeStackScreen() {
         options={{ headerShown: false }}
       />
       <HomeStack.Screen
-        name="Appoinmnets"
+        name="AppointmentScreen"
         component={AppointmentScreen}
+        options={{ headerShown: false }}
+      />
+       <HomeStack.Screen
+        name="DiagnosesScreen"
+        component={DiagnosesScreen}
+        options={{ headerShown: false }}
+      />
+      <HomeStack.Screen
+        name="PrescriptionScreen"
+        component={PrescriptionScreen}
         options={{ headerShown: false }}
       />
     </HomeStack.Navigator>
@@ -78,10 +90,10 @@ function MyTabs() {
   return (
     <Tab.Navigator
       screenOptions={{
-        tabBarActiveTintColor: "#3498db", // Color of the tab when active
-        tabBarInactiveTintColor: "gray", // Color of the tab when inactive
+        tabBarActiveTintColor: "#3498db",
+        tabBarInactiveTintColor: "gray", 
         tabBarStyle: {
-          backgroundColor: "#FFFFFF", // Background color of the tab bar
+          backgroundColor: "#FFFFFF", 
         },
       }}
     >

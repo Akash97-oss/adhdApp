@@ -5,8 +5,19 @@ import { useNavigation } from "@react-navigation/native";
 const MedicalPage = () => {
   const navigation = useNavigation();
 
+  
   const handlePressAppointment = () => {
     navigation.navigate("AppointmentScreen");
+  };
+
+  
+  const handlePressDiagnoses = () => {
+    navigation.navigate("DiagnosesScreen"); 
+  };
+
+ 
+  const handlePressPrescription = () => {
+    navigation.navigate("PrescriptionScreen"); 
   };
 
   return (
@@ -17,10 +28,16 @@ const MedicalPage = () => {
       >
         <Text style={styles.featureText}>Appointment</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.featureButton}>
+      <TouchableOpacity
+        style={styles.featureButton}
+        onPress={handlePressDiagnoses}
+      >
         <Text style={styles.featureText}>Current Diagnoses</Text>
       </TouchableOpacity>
-      <TouchableOpacity style={styles.featureButton}>
+      <TouchableOpacity
+        style={styles.featureButton}
+        onPress={handlePressPrescription}
+      >
         <Text style={styles.featureText}>Prescription & Medication</Text>
       </TouchableOpacity>
     </View>
@@ -33,21 +50,20 @@ const styles = StyleSheet.create({
     justifyContent: "flex-start",
     alignItems: "flex-start",
     backgroundColor: "#bdc3c7",
-    padding: 20, // Add some padding around the container
+    padding: 20,
   },
   featureButton: {
     backgroundColor: "#ecf0f1",
     padding: 15,
     marginVertical: 10,
-    width: "100%", // Make buttons full width
-    borderRadius: 10, // Optional: if you want buttons to have rounded corners
-    alignItems: "center", // Center text in button
+    width: "100%",
+    borderRadius: 10,
+    alignItems: "center",
   },
   featureText: {
     fontSize: 18,
     fontWeight: "bold",
   },
-  // ...add other styles you might need...
 });
 
 export default MedicalPage;
