@@ -36,17 +36,17 @@ function HomeStackScreen() {
       <HomeStack.Screen
         name="AppointmentScreen"
         component={AppointmentScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: true }}
       />
-       <HomeStack.Screen
+      <HomeStack.Screen
         name="DiagnosesScreen"
         component={DiagnosesScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: true }}
       />
       <HomeStack.Screen
         name="PrescriptionScreen"
         component={PrescriptionScreen}
-        options={{ headerShown: false }}
+        options={{ headerShown: true }}
       />
     </HomeStack.Navigator>
   );
@@ -91,9 +91,9 @@ function MyTabs() {
     <Tab.Navigator
       screenOptions={{
         tabBarActiveTintColor: "#3498db",
-        tabBarInactiveTintColor: "gray", 
+        tabBarInactiveTintColor: "gray",
         tabBarStyle: {
-          backgroundColor: "#FFFFFF", 
+          backgroundColor: "#FFFFFF",
         },
       }}
     >

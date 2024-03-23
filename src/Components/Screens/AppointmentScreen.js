@@ -1,52 +1,50 @@
 import React, { useEffect, useState } from "react";
-import { View, Text, StyleSheet, ScrollView } from "react-native";
-import { collection, getDocs } from "firebase/firestore";
+import { View, Text, StyleSheet } from "react-native";
+import { doc, getDoc } from "firebase/firestore";
 import { FIRESTORE_DB } from "../API/FirebaseConfig";
 
 const AppointmentScreen = () => {
-  const [appointments, setAppointments] = useState([]);
+  const [appointmentData, setAppointmentData] = useState(null);
 
   useEffect(() => {
-    const fetchAppointments = async () => {
-      const querySnapshot = await getDocs(collection(FIRESTORE_DB, "appointments")); // Make sure 'appointments' matches your collection name in Firestore
-      const appointmentsArray = [];
-      querySnapshot.forEach((doc) => {
-        appointmentsArray.push({ id: doc.id, ...doc.data() });
-      });
-      setAppointments(appointmentsArray);
+    const fetchAppointmentData = async () => {
+      const docRef = doc(FIRESTORE_DB, "appointment1", "appointmen");
+      const docSnap = await getDoc(docRef);
+
+      if (docSnap.exists()) {
+        setAppointmentData(docSnap.data());
+      } else {
+        console.log("No such document!");
+      }
     };
 
-    fetchAppointments();
+    fetchAppointmentData();
   }, []);
 
+  if (!appointmentData) {
+    return <Text>Loading...</Text>;
+  }
+
   return (
-    <ScrollView style={styles.container}>
-      {appointments.map((appointment) => (
-        <View key={appointment.id} style={styles.appointmentCard}>
-          <Text style={styles.appointmentText}>Appointment ID: {appointment}</Text>
-          
-          <Text style={styles.appointmentText}>2 {appointment.date}</Text>
-         
-        </View>
+    <View style={styles.container}>
+      {Object.entries(appointmentData).map(([date, value]) => (
+        <Text key={date} style={styles.dateText}>
+          {date}: {value}
+        </Text>
       ))}
-    </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    marginTop: 20,
-  },
-  appointmentCard: {
-    backgroundColor: '#f0f0f0',
     padding: 20,
-    marginVertical: 8,
-    marginHorizontal: 16,
-    borderRadius: 10,
+    backgroundColor: "#fff",
   },
-  appointmentText: {
+  dateText: {
     fontSize: 16,
+    marginBottom: 10,
   },
 });
 
