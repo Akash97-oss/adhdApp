@@ -6,24 +6,30 @@ import {
   StyleSheet,
   Platform,
   Text,
+  TouchableOpacity,
 } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import { useTasks } from "../API/TaskContext";
+import { Ionicons } from "@expo/vector-icons";
 
 const TaskEntry = () => {
   const [taskTitle, setTaskTitle] = useState("");
   const [taskInfo, setTaskInfo] = useState("");
   const [date, setDate] = useState(new Date());
   const [showDatePicker, setShowDatePicker] = useState(false);
-
+  const [priority, setPriority] = useState(1);
   const { addTask } = useTasks();
 
   const handleSave = () => {
-    // Include the date in the task object
-    addTask({ title: taskTitle, info: taskInfo, date: date.toISOString() });
+    addTask({
+      title: taskTitle,
+      info: taskInfo,
+      date: date.toISOString(),
+      priority,
+    });
     setTaskTitle("");
     setTaskInfo("");
-    setDate(new Date()); // Reset or keep the date
+    setDate(new Date());
   };
 
   const onChangeDate = (event, selectedDate) => {
@@ -52,7 +58,11 @@ const TaskEntry = () => {
         multiline
         numberOfLines={4}
       />
-      <Button title="Pick Date" onPress={showDatepicker} />
+
+      <TouchableOpacity style={styles.button} onPress={showDatepicker}>
+        <Text style={styles.buttonText}>Pick Date</Text>
+      </TouchableOpacity>
+
       {showDatePicker && (
         <DateTimePicker
           testID="dateTimePicker"
@@ -63,12 +73,26 @@ const TaskEntry = () => {
           onChange={onChangeDate}
         />
       )}
-      <Button title="Save" onPress={handleSave} />
+
+      <View style={styles.priorityContainer}>
+        {[1, 2, 3].map((star) => (
+          <TouchableOpacity key={star} onPress={() => setPriority(star)}>
+            <Ionicons
+              name={star <= priority ? "star" : "star-outline"}
+              size={24}
+              color="gold"
+            />
+          </TouchableOpacity>
+        ))}
+      </View>
+
+      <TouchableOpacity style={styles.button} onPress={handleSave}>
+        <Text style={styles.buttonText}>Save</Text>
+      </TouchableOpacity>
     </View>
   );
 };
 
-// Add your styles here
 const styles = StyleSheet.create({
   container: {
     flex: 1,
@@ -84,6 +108,22 @@ const styles = StyleSheet.create({
     borderBottomWidth: 1,
     borderBottomColor: "#3498db",
     fontSize: 16,
+  },
+  button: {
+    backgroundColor: "#3498db",
+    padding: 10,
+    borderRadius: 5,
+    marginBottom: 20,
+    width: "60%", // Adjust width as needed
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#FFF",
+    fontSize: 16,
+  },
+  priorityContainer: {
+    flexDirection: "row",
+    marginBottom: 20,
   },
 });
 

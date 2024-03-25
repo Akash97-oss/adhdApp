@@ -74,8 +74,6 @@ function MyDrawer() {
         headerShown: false,
       }}
     >
-      <Drawer.Screen name="Tabs" component={MyTabs} />
-
       <Drawer.Screen
         name="HomeTabs"
         component={MyTabs}
@@ -86,7 +84,6 @@ function MyDrawer() {
         component={LoginScreen}
         options={{ drawerLabel: "Login" }}
       />
-      <Drawer.Screen name="Achievements" component={AchievementsScreen} />
     </Drawer.Navigator>
   );
 }

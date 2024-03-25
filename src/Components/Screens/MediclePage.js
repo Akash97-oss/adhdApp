@@ -5,19 +5,16 @@ import { useNavigation } from "@react-navigation/native";
 const MedicalPage = () => {
   const navigation = useNavigation();
 
-  
   const handlePressAppointment = () => {
     navigation.navigate("AppointmentScreen");
   };
 
-  
   const handlePressDiagnoses = () => {
-    navigation.navigate("DiagnosesScreen"); 
+    navigation.navigate("DiagnosesScreen");
   };
 
- 
   const handlePressPrescription = () => {
-    navigation.navigate("PrescriptionScreen"); 
+    navigation.navigate("PrescriptionScreen");
   };
 
   return (
@@ -53,7 +50,7 @@ const styles = StyleSheet.create({
     padding: 20,
   },
   featureButton: {
-    backgroundColor: "#ecf0f1",
+    backgroundColor: "#2ecc71",
     padding: 15,
     marginVertical: 10,
     width: "100%",

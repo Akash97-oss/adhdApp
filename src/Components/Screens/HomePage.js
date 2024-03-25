@@ -1,8 +1,15 @@
 import React from "react";
-import { View, Text, StyleSheet, TouchableOpacity } from "react-native";
+import {
+  View,
+  Text,
+  StyleSheet,
+  TouchableOpacity,
+  ScrollView,
+} from "react-native";
 import { useTasks } from "../API/TaskContext";
-import Ionicons from "react-native-vector-icons/Ionicons";
+
 import { useNavigation } from "@react-navigation/native";
+import Ionicons from "react-native-vector-icons/Ionicons";
 
 const HomePage = () => {
   const navigation = useNavigation();
@@ -20,29 +27,38 @@ const HomePage = () => {
 
   return (
     <View style={styles.container}>
-      {tasks.map((task) => (
-        <View key={task.id} style={styles.taskContainer}>
-          <Text style={styles.taskTitle}>{task.title}</Text>
-
-          <Text style={styles.taskInfo}>{task.info}</Text>
-
-          <Text style={styles.taskDate}>
-            {new Date(task.date).toLocaleDateString()}{" "}
-            {new Date(task.date).toLocaleTimeString()}
-          </Text>
-
-          <TouchableOpacity
-            onPress={() => deleteTask(task.id)}
-            style={styles.deleteButton}
-          >
-            <Ionicons name="checkmark" size={24} color="red" />
-          </TouchableOpacity>
-          <TouchableOpacity onPress={() => navigateToEditTask(task)}>
-            <Text>Edit</Text>
-          </TouchableOpacity>
-        </View>
-      ))}
-      <View style={styles.container}>
+      <ScrollView style={{ width: "100%" }}>
+        {tasks.map((task) => (
+          <View key={task.id} style={styles.taskContainer}>
+            <View style={styles.priorityDisplay}>
+              {[1, 2, 3].map((star) => (
+                <Ionicons
+                  key={star}
+                  name={star <= task.priority ? "star" : "star-outline"}
+                  size={20}
+                  color="gold"
+                />
+              ))}
+            </View>
+            <Text style={styles.taskTitle}>{task.title}</Text>
+            <Text style={styles.taskInfo}>{task.info}</Text>
+            <Text style={styles.taskDate}>
+              {new Date(task.date).toLocaleDateString()}{" "}
+              {new Date(task.date).toLocaleTimeString()}
+            </Text>
+            <TouchableOpacity
+              onPress={() => deleteTask(task.id)}
+              style={styles.deleteButton}
+            >
+              <Ionicons name="checkmark" size={24} color="red" />
+            </TouchableOpacity>
+            <TouchableOpacity onPress={() => navigateToEditTask(task)}>
+              <Text>Edit</Text>
+            </TouchableOpacity>
+          </View>
+        ))}
+      </ScrollView>
+      <View style={styles.addButtonContainer}>
         <TouchableOpacity
           style={styles.addButton}
           onPress={() => navigation.navigate("Tasks")}
@@ -54,13 +70,19 @@ const HomePage = () => {
   );
 };
 
-// Add styles for the taskContainer and taskTitle
 const styles = StyleSheet.create({
+  priorityDisplay: {
+    flexDirection: "row",
+    justifyContent: "flex-start",
+    marginBottom: 8,
+  },
+
   container: {
     flex: 1,
     justifyContent: "center",
     alignItems: "center",
     backgroundColor: "#bdc3c7",
+    width: "100%",
   },
   text: {
     fontSize: 24,
@@ -72,39 +94,40 @@ const styles = StyleSheet.create({
   taskDate: {
     fontSize: 12,
     color: "#666",
-    marginTop: 10, // Ensure date/time is at the bottom
-  },
-  taskItem: {
-    // Styles for each task item
+    marginTop: 10,
   },
   taskTitle: {
     fontSize: 15,
     fontWeight: "bold",
     marginBottom: 5,
   },
+  outerContainer: {
+    flex: 1,
+    justifyContent: "flex-end",
+    alignItems: "flex-end",
+    padding: 20,
+  },
   addButton: {
     position: "absolute",
     right: -180,
     bottom: 20,
-    backgroundColor: "#3498db",
+    backgroundColor: "#2ecc71",
     borderRadius: 50,
     padding: 15,
     zIndex: 10,
   },
   taskContainer: {
-    flexDirection: "row",
+    flexDirection: "column",
     justifyContent: "space-between",
-    alignItems: "center",
     margin: 10,
-
     borderWidth: 1,
     borderColor: "#3498db",
     backgroundColor: "#3498db",
-
-    padding: 10,
     marginVertical: 5,
     borderRadius: 5,
-    width: "100%",
+    width: "90%",
+    marginBottom: 10,
+    padding: 10,
   },
 });
 

@@ -8,7 +8,7 @@ const DiagnosesScreen = () => {
 
   useEffect(() => {
     const fetchAppointmentData = async () => {
-      const docRef = doc(FIRESTORE_DB, "prescription", "1");
+      const docRef = doc(FIRESTORE_DB, "Diagnoses", "1");
       const docSnap = await getDoc(docRef);
 
       if (docSnap.exists()) {
@@ -43,8 +43,13 @@ const styles = StyleSheet.create({
     backgroundColor: "#fff",
   },
   dateText: {
-    fontSize: 16,
+    fontSize: 18,
     marginBottom: 10,
+    color: "#4A90E2",
+    fontWeight: "bold",
+    padding: 10,
+    backgroundColor: "#E7F6FF",
+    borderRadius: 5,
   },
 });
 

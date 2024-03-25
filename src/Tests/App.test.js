@@ -1,34 +1,46 @@
 import React from "react";
-import { renderHook, act } from "@testing-library/react-hooks";
-import { TaskProvider, useTasks } from "./src/Components/API/TaskContext";
+import { render } from "@testing-library/react-native";
+import HomePage from "../HomePage"; // Adjust the import path as necessary
+import { useTasks } from "../API/TaskContext"; // Adjust the import path as necessary
 
-describe("Task addition", () => {
-  it("adds a new task", () => {
-    // Wrapper component that provides context
-    const wrapper = ({ children }) => <TaskProvider>{children}</TaskProvider>;
+// Mocking useTasks hook
+jest.mock("../API/TaskContext", () => ({
+  useTasks: jest.fn(),
+}));
 
-    // Render the hook with wrapper
-    const { result } = renderHook(() => useTasks(), { wrapper });
+// Mocking Ionicons
+jest.mock("react-native-vector-icons/Ionicons", () => "Ionicons");
 
-    // Initial tasks length should be 0
-    expect(result.current.tasks.length).toBe(0);
+// Mocking useNavigation from @react-navigation/native
+jest.mock("@react-navigation/native", () => ({
+  useNavigation: () => ({
+    navigate: jest.fn(),
+    setOptions: jest.fn(),
+    toggleDrawer: jest.fn(),
+  }),
+}));
 
-    // Define a new task
-    const newTask = {
-      title: "Test Task",
-      info: "This is a test task",
-    };
+describe("HomePage Component", () => {
+  it("renders a task title correctly", () => {
+    // Setup a dummy task
+    const dummyTasks = [
+      {
+        id: "1",
+        title: "Task 1",
+        priority: 1,
+        date: "2021-01-01",
+        info: "Info 1",
+      },
+    ];
 
-    // Act: Add a new task
-    act(() => {
-      result.current.addTask(newTask);
-    });
+    useTasks.mockImplementation(() => ({
+      tasks: dummyTasks,
+      deleteTask: jest.fn(),
+    }));
 
-    // There should be 1 task in the array now
-    expect(result.current.tasks.length).toBe(1);
+    const { getByText } = render(<HomePage />);
 
-    // Verify the task content
-    expect(result.current.tasks[0].title).toBe(newTask.title);
-    expect(result.current.tasks[0].info).toBe(newTask.info);
+    // Verify the task title is displayed
+    expect(getByText("Task 1")).toBeTruthy();
   });
 });

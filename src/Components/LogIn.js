@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     height: 50,
     marginBottom: 20,
     borderBottomWidth: 1,
-    borderBottomColor: "#bdc3c7", // Grey color for input underline
+    borderBottomColor: "#bdc3c7",
     fontSize: 16,
   },
 
@@ -109,7 +109,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     padding: 20,
     marginHorizontal: 20,
-    // You might want to set a background color for your container if needed
   },
   input: {
     marginVertical: 10,
@@ -117,25 +116,25 @@ const styles = StyleSheet.create({
     height: 50,
     paddingHorizontal: 10,
     borderWidth: 1,
-    borderColor: "#bdc3c7", // Use the grey color for the border
-    borderRadius: 5, // Optional: if you want rounded corners for the text input
+    borderColor: "#bdc3c7",
+    borderRadius: 5,
     fontSize: 16,
   },
   loginButton: {
-    backgroundColor: "#3498db", // Blue color for the Login button
+    backgroundColor: "#3498db",
     padding: 15,
-    borderRadius: 5, // Optional: if you want rounded corners for the buttons
+    borderRadius: 5,
     alignItems: "center",
     marginBottom: 10,
   },
   createAccountButton: {
-    backgroundColor: "#2ecc71", // Green color for the Create Account button
+    backgroundColor: "#2ecc71",
     padding: 15,
-    borderRadius: 5, // Optional: if you want rounded corners for the buttons
+    borderRadius: 5,
     alignItems: "center",
   },
   buttonText: {
-    color: "#ffffff", // White color for the button text
+    color: "#ffffff",
     fontSize: 16,
   },
 });

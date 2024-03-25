@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, StyleSheet, Button } from "react-native";
+import { View, Text, StyleSheet, Button, TouchableOpacity } from "react-native";
 
 const Timer = () => {
   const initialTime = 25 * 60;
@@ -37,8 +37,16 @@ const Timer = () => {
     <View style={styles.container}>
       <Text style={styles.timer}>{formatTime()}</Text>
       <View style={styles.buttons}>
-        <Button title={isActive ? "Pause" : "Start"} onPress={toggle} />
-        <Button title="Restart" onPress={reset} color="#FF6347" />
+        <TouchableOpacity
+          style={isActive ? styles.pauseButton : styles.startButton}
+          onPress={toggle}
+        >
+          <Text style={styles.buttonText}>{isActive ? "Pause" : "Start"}</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity style={styles.restartButton} onPress={reset}>
+          <Text style={styles.buttonText}>Restart</Text>
+        </TouchableOpacity>
       </View>
     </View>
   );
@@ -53,13 +61,29 @@ const styles = StyleSheet.create({
   },
   timer: {
     fontSize: 48,
-    fontWeight: "bold",
+    marginBottom: 30,
   },
   buttons: {
     flexDirection: "row",
-    marginTop: 20,
     justifyContent: "space-around",
     width: "60%",
+  },
+  restartButton: {
+    backgroundColor: "#3498db",
+    padding: 15,
+    borderRadius: 5,
+    alignItems: "center",
+    marginLeft: 10,
+  },
+  startButton: {
+    backgroundColor: "#2ecc71",
+    padding: 15,
+    borderRadius: 5,
+    alignItems: "center",
+  },
+  buttonText: {
+    color: "#FFF",
+    fontSize: 16,
   },
 });
 

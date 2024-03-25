@@ -8,9 +8,7 @@ const EditTaskScreen = ({ route, navigation }) => {
   const [info, setInfo] = useState(task.info);
 
   const handleSave = () => {
-    // Logic to update the task in your state management/context API
-    // For example: updateTask(task.id, { title, info });
-    navigation.goBack(); // Navigate back to the previous screen
+    navigation.goBack();
   };
 
   return (
@@ -19,20 +17,16 @@ const EditTaskScreen = ({ route, navigation }) => {
         value={title}
         onChangeText={setTitle}
         placeholder="Task Title"
-        // Add styling as needed
       />
       <TextInput
         value={info}
         onChangeText={setInfo}
         placeholder="Task Info"
         multiline
-        // Add styling as needed
       />
       <Button title="Save Changes" onPress={handleSave} />
     </View>
   );
 };
-
-// Add styles here
 
 export default EditTaskScreen;
