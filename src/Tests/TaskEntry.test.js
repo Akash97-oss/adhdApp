@@ -1,22 +1,25 @@
 import React from "react";
-import { render, fireEvent } from "@testing-library/react-native";
-import TaskEntry from "./TaskEntry"; // Adjust the import path as necessary
-import * as TaskContext from "../API/TaskContext"; // Adjust the import path as necessary
+import { fireEvent, render } from "@testing-library/react-native";
+import TaskEntry from "../Components/Screens/TaskEntrys";
+import { TaskProvider } from "../API/TaskContext";
 
-// Mocking useTasks hook
+jest.mock("@expo/vector-icons/Ionicons", () => "Ionicons");
+
+const addTaskMock = jest.fn();
+
 jest.mock("../API/TaskContext", () => ({
-  useTasks: jest.fn(),
+  useTasks: () => ({
+    addTask: addTaskMock,
+  }),
 }));
 
 describe("TaskEntry", () => {
-  // Setup before each test
-  beforeEach(() => {
-    const addTask = jest.fn();
-    TaskContext.useTasks.mockImplementation(() => ({ addTask }));
-  });
-
-  it("updates input fields and state on change", () => {
-    const { getByPlaceholderText } = render(<TaskEntry />);
+  it("allows entry of task title and info", () => {
+    const { getByPlaceholderText } = render(
+      <TaskProvider>
+        <TaskEntry />
+      </TaskProvider>
+    );
 
     fireEvent.changeText(getByPlaceholderText("Task Title"), "New Task Title");
     fireEvent.changeText(getByPlaceholderText("Task Info"), "New Task Info");
@@ -27,34 +30,34 @@ describe("TaskEntry", () => {
     expect(getByPlaceholderText("Task Info").props.value).toBe("New Task Info");
   });
 
-  it("toggles date picker visibility", () => {
-    const { getByText, queryByTestId } = render(<TaskEntry />);
+  it("shows date picker when pick date button is pressed", () => {
+    const { getByText, getByTestId } = render(
+      <TaskProvider>
+        <TaskEntry />
+      </TaskProvider>
+    );
 
-    const datePickerButton = getByText("Pick Date");
-    fireEvent.press(datePickerButton);
-    expect(queryByTestId("dateTimePicker")).toBeTruthy();
+    fireEvent.press(getByText("Pick Date"));
+
+    expect(getByTestId("dateTimePicker")).toBeTruthy();
   });
 
-  it("updates priority on star press", () => {
-    const { getAllByTestId } = render(<TaskEntry />);
-    const firstStar = getAllByTestId("star")[0]; // Assuming you add `testID` prop to your Ionicons component for stars
+  it("saves the task when save button is pressed", () => {
+    const { getByText, getByPlaceholderText } = render(
+      <TaskProvider>
+        <TaskEntry />
+      </TaskProvider>
+    );
 
-    fireEvent.press(firstStar);
-    // Now, you would check if the priority is updated. This might require you to mock useState or check visually if the star icon changed.
-  });
+    fireEvent.changeText(getByPlaceholderText("Task Title"), "New Task Title");
+    fireEvent.changeText(getByPlaceholderText("Task Info"), "New Task Info");
+    fireEvent.press(getByText("Save"));
 
-  it("calls addTask with the correct arguments on save", () => {
-    const { getByText, getByPlaceholderText } = render(<TaskEntry />);
-    const saveButton = getByText("Save");
-
-    fireEvent.changeText(getByPlaceholderText("Task Title"), "Test Title");
-    fireEvent.changeText(getByPlaceholderText("Task Info"), "Test Info");
-    fireEvent.press(saveButton);
-
-    expect(TaskContext.useTasks().addTask).toHaveBeenCalledWith({
-      title: "Test Title",
-      info: "Test Info",
-      // You would also need to check `date` and `priority`, but these might be more complex due to default values and interactions
-    });
+    expect(addTaskMock).toHaveBeenCalledWith(
+      expect.objectContaining({
+        title: "New Task Title",
+        info: "New Task Info",
+      })
+    );
   });
 });
